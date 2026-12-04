@@ -25,7 +25,7 @@ HOST = "192.168.30.17"
 WIDTH, HEIGHT = 11, 10
 NUM_LEDS = WIDTH * HEIGHT
 
-# Fysiska LED-index, inklusive bada andar. Kalla: johniak-sv/firmware/words_sv.h
+# Fysiska LED-index, inklusive bada andar. Kalla: firmware/words_sv.h
 WORDS = {
     "KLOCKAN": (103, 109),
     "AR":      (99, 100),

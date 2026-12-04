@@ -9,9 +9,9 @@ och det mesta av 4–5 är klara. Kvar är automationerna och simulatorkortet.
 ## 1. Färdigställ bygget ✅
 - [x] Top Shell printad (svart + transparenta bokstäver, AMS)
 - [x] Bakplatta v2: piggslitsar fixade, stripband, ficka nere, tratt-krok
-- [x] Printa om Top Shell (`johniak-sv/PRINTA/1_` + `2_`) — kabelslitsar per rad,
+- [x] Printa om Top Shell (`PRINTA/1_` + `2_`) — kabelslitsar per rad,
       bred matningsslits vid LED 0, stripurtag i kolumnväggarna
-- [x] Printa om bakplattan (`johniak-sv/PRINTA/3_` + `4_`) — 12,5 mm ram,
+- [x] Printa om bakplattan (`PRINTA/3_` + `4_`) — 12,5 mm ram,
       13 mm USB-C-öppning, ESP32-bay med limplatta och krok
 - [x] Vänta in leverans: WS2812B 74/m 2 m + ESP32 DevKit v1
 - [x] Klipp 10 rader à 11 LEDs, klistra i banden, löd serpentin
@@ -20,13 +20,13 @@ och det mesta av 4–5 är klara. Kvar är automationerna och simulatorkortet.
 - [x] Häng på tratt-kroken
 
 > Nio skarvar, alla mätta och verifierade rad för rad. Rutinen och fällorna
-> ligger i [`johniak-sv/KOPPLING.md`](johniak-sv/KOPPLING.md) — särskilt att ett
+> ligger i [`docs/KOPPLING.md`](docs/KOPPLING.md) — särskilt att ett
 > kontinuitetspip inte räcker på strömledare (en fog på 80 Ω piper glatt och
 > stryper ändå raden) och att pilarna ska växla varannan rad.
 
 ## 2. Firmware steg 1 — johniak + svensk patch ⏭️ ÖVERHOPPAT
 Medvetet hoppat över. Kortet kom med WLED, och steg 3 hade ändå ersatt den här
-firmwaren. [`PATCH.md`](johniak-sv/firmware/PATCH.md) sparas som referens —
+firmwaren. `PATCH.md` (johniak-patchen) ligger nu i git-historiken —
 tidslogiken där är samma som usermoden använder.
 
 ## 3. Firmware steg 2 — WLED med svensk word clock-usermod ✅
@@ -46,8 +46,8 @@ tidslogiken där är samma som usermoden använder.
       brandväggsregel `AUTO IoT till NAS NTP` i GrimSQL/udm-firewall — UDM:en kör
       ingen egen NTP-server, verifierat med SNTP-probe mot alla tre VLAN
 
-Källkod och byggguide: [`johniak-sv/firmware/wled-usermod/`](johniak-sv/firmware/wled-usermod/README.md).
-Presets skapas om med [`johniak-sv/tools/presets.py`](johniak-sv/tools/presets.py).
+Källkod och byggguide: [`firmware/wled-usermod/`](firmware/wled-usermod/README.md).
+Presets skapas om med [`tools/presets.py`](tools/presets.py).
 
 ## 4. Home Assistant-integration
 - [x] WLED-integrationen → `light.ordklockan` + 17 entiteter till

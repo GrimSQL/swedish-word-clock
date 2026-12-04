@@ -1,7 +1,7 @@
 # Koppling — svensk ordklocka
 
 Praktisk kopplingsplan från oklippt stripprulle till färdig klocka på väggen.
-Läs [`README.md`](README.md) för mått och printning, den här filen för elen.
+Läs [`BYGGE.md`](BYGGE.md) för mått och printning, den här filen för elen.
 
 > **Allt som står "vänster" och "höger" i den här filen är sett FRAMIFRÅN**, med
 > klockan rättvänd. Bakplattans **stripsida vänder framåt** mot bokstäverna, så
@@ -115,7 +115,7 @@ Serpentin, 10 rader à 11 LEDs. Nedan sett framifrån, rad 1 överst.
 vänster (LED 109 = `K` i KLOCKAN). Nio skarvar totalt: fem på höger kant, fyra
 på vänster.
 
-> Källa: `ledIndex()` i [`generate.js:153`](generate.js). Kommentaren på rad 150
+> Källa: `ledIndex()` i [`generate.js:153`](../generator/generate.js). Kommentaren på rad 150
 > säger "index 0 = bottom-right" — den är ärvd från johniaks 11-radersoriginal
 > och stämmer inte här. Med 10 rader blir pariteten omvänd: rad 9 är udda, så
 > `index = x` och LED 0 hamnar i kolumn 0. Rad 505 har det rätt.
@@ -304,7 +304,7 @@ Först nu, när testet är grönt:
 Höjdbudgeten: ramen är 12,5 mm och ohyvlade stift når 12,6 mm. Dupont-hus ovanpå
 är omöjliga — de skulle hålla klockan ut från väggen. Vill du ha en kontakt:
 löd 3 cm pigtails på kortet och sätt en **JST-SM 3-pol wire-to-wire** liggande
-platt i lådan (~6 mm tjock), eller höj `RIM_H` i [`generate.js:219`](generate.js) och printa om.
+platt i lådan (~6 mm tjock), eller höj `RIM_H` i [`generate.js:219`](../generator/generate.js) och printa om.
 
 ### 7. Montera
 

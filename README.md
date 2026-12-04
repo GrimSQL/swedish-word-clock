@@ -1,4 +1,4 @@
-﻿# Swedish Word Clock Simulator
+# Swedish Word Clock Simulator
 
 An interactive browser-based simulator for a Swedish word clock (QlockTwo-style), designed as a proof-of-concept before building the physical hardware.
 
@@ -69,7 +69,7 @@ Four LEDs in the corners show minutes within each 5-minute block, just like a re
 - **Built-in docs** — click DOCS for full reference on layout, time logic, and hardware specs
 - **Single file** — zero dependencies, works offline, just open `index.html`
 
-## Physical Build — `johniak-sv/`
+## Physical Build
 
 The physical clock is a Swedish remix of [johniak/word-clock](https://github.com/johniak/word-clock) using **this repo's exact 11×10 letter grid** — cross-checked against the simulator's `GRID_LETTERS` on every generation, so the printed front and the simulator can never diverge.
 
@@ -81,7 +81,21 @@ The physical clock is a Swedish remix of [johniak/word-clock](https://github.com
 | MCU         | ESP32 DevKit v1 (WiFi/NTP), firmware = johniak's + Swedish patch |
 | Power       | 5V 3A                                                          |
 
-Generator, print files (`PRINTA/`), firmware patch and full build guide: [`johniak-sv/README.md`](johniak-sv/README.md).
+Full build guide: [`docs/BYGGE.md`](docs/BYGGE.md). Wiring: [`docs/KOPPLING.md`](docs/KOPPLING.md).
+
+## Repo Layout
+
+| Folder | What |
+|---|---|
+| `index.html` | The simulator (GitHub Pages, stays at the root) |
+| [`PRINTA/`](PRINTA/) | **The four STLs to print**, numbered with filament colour |
+| [`docs/`](docs/) | Build guide (`BYGGE.md`) and wiring plan (`KOPPLING.md`) |
+| [`generator/`](generator/) | `generate.js` makes the STLs and LED table; output in `generator/out/` (gitignored) |
+| [`firmware/`](firmware/) | WLED usermod (`wled-usermod/`) and the generated LED table `words_sv.h` |
+| [`homeassistant/`](homeassistant/) | HA package, automations and scripts |
+| [`tools/`](tools/) | `ordtest.py`, `presets.py` and the Toki rollover test |
+| `local/` | Gitignored: the WLED clone and device backups |
+| `Papperskorg/` | Gitignored: things that can probably be deleted |
 
 Earlier build tracks are removed from the tree but remain in git history.
 

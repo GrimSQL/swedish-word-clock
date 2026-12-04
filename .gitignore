@@ -1,6 +1,9 @@
 # Byggs om lokalt av graphify-hooken vid varje commit - stod för nästan allt diffbrus i git status.
 graphify-out/
-wled-ordklocka/
+# Lokalt, aldrig i git: WLED-klonen (local/WLED) och enhetsbackuper (local/wled-backup, kan innehålla WiFi-lösenord).
+local/
+# Sånt som troligen kan slängas. Granska och töm när du vill; det som var spårat finns kvar i git-historiken.
+Papperskorg/
 brag-output/
 __pycache__/
 *.pyc

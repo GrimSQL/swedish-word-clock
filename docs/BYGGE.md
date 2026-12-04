@@ -1,4 +1,4 @@
-﻿# johniak-sv — svensk version av johniaks Word Clock
+﻿# Bygget — svensk version av johniaks Word Clock
 
 Svensk remix av [johniak/word-clock](https://github.com/johniak/word-clock)
 (Makerworld: "Word Clock"). Behåller originalets fysiska gränssnitt exakt —
@@ -13,7 +13,7 @@ bokstavsformer, och prime tower ryms gott på en 256-bädd (plattan är 187 bred
 
 ## Layout (11×10 = 110 celler — simulatorns exakta matris)
 
-**Tecken för tecken identisk med simulatorn** (`index.html`), inga tillagda
+**Tecken för tecken identisk med simulatorn** ([`index.html`](../index.html)), inga tillagda
 utfyllnadsbokstäver. Generatorn läser simulatorns `GRID_LETTERS` vid varje
 körning och vägrar bygga om en enda cell avviker.
 
@@ -36,6 +36,7 @@ femminuterstider, läsordning (rad OCH kolumn inom rad), LED-kollisioner.
 ## Generera
 
 ```bash
+cd generator
 npm install
 node generate.js            # Arial (störst bokstäver). Byt: node generate.js C:\Windows\Fonts\<font>.ttf
 ```
@@ -43,13 +44,13 @@ node generate.js            # Arial (störst bokstäver). Byt: node generate.js 
 Utdata:
 | Fil | Vad | Filament |
 |---|---|---|
-| `out/topshell_sv_body.stl` | Front + cellgaller i ett (187×179×12) | SVART (opak) |
-| `out/topshell_sv_letters.stl` | Bokstäverna, fyller fronten (2,5 mm djup) | **TRANSPARENT** |
-| `out/backplate_sv.stl` | Bakplatta: 12,5 mm ram, ESP32-bay, tratt-krok | SVART |
-| `out/backplate_sv_markers.stl` | Strip-markeringsband, 10 st i plattans stripyta | **VIT/kontrast** |
-| `out/preview.svg` | Visuell kontroll av layouten | — |
-| `out/topshell_walls.svg` | Skalets väggar bakifrån: kabelslitsar + stripurtag | — |
-| `firmware/words_sv.h` | Genererad LED-tabell till firmware-patchen | — |
+| `generator/out/topshell_sv_body.stl` | Front + cellgaller i ett (187×179×12) | SVART (opak) |
+| `generator/out/topshell_sv_letters.stl` | Bokstäverna, fyller fronten (2,5 mm djup) | **TRANSPARENT** |
+| `generator/out/backplate_sv.stl` | Bakplatta: 12,5 mm ram, ESP32-bay, tratt-krok | SVART |
+| `generator/out/backplate_sv_markers.stl` | Strip-markeringsband, 10 st i plattans stripyta | **VIT/kontrast** |
+| `generator/out/preview.svg` | Visuell kontroll av layouten | — |
+| `generator/out/topshell_walls.svg` | Skalets väggar bakifrån: kabelslitsar + stripurtag | — |
+| `firmware/words_sv.h` | Genererad tabell med fysiska LED-index (används av `tools/ordtest.py`) | — |
 
 Ingen extern elektronikbox behövs. Bakplattans baksida har en **ram runt hela
 kanten, 2 mm bred och 12,5 mm hög** — klockan hänger på den, och lådan den
@@ -62,7 +63,7 @@ I lådan finns **ESP32-bay** (skenor + ändstopp runt en 1,8 mm hög limplatta),
 vid LED 0, och **piggslitsar**: tre piggar på skalets gallerväggar går ner i
 slitsarna så plattan självcentrerar — de fyra M3-skruvarna klämmer. Nertill i
 ramen är en **13 mm öppning** för USB-C-kontakten (10,5 mm + marginal), full
-ramhöjd så kabeln läggs rakt i. Layout: `out/backplate_layout.svg`.
+ramhöjd så kabeln läggs rakt i. Layout: `generator/out/backplate_layout.svg`.
 
 Höjdbudgeten i lådan är knapp och värd att räkna på innan du printar:
 
@@ -87,7 +88,7 @@ den färdiglödda plattan kan läggas rakt ner utan att något behöver träs ig
 | Matningsslits | vid **LED 0** | 10 × 8 mm | 5 ledare + krympslangsknölen, rakt mot genomföringshålet |
 
 Sidokanalen mellan cellgallret och ytterväggen är 16,2 mm bred och 9,5 mm djup
-hela vägen — där ligger looparna. Se `out/topshell_walls.svg`.
+hela vägen — där ligger looparna. Se `generator/out/topshell_walls.svg`.
 
 ## Printa (Bambu Studio)
 
@@ -135,7 +136,7 @@ hela vägen — där ligger looparna. Se `out/topshell_walls.svg`.
    Strömsladden går från bayen mellan kabelstöden och ut genom ramens
    **USB-öppning** under klockans underkant — kortast möjliga, syns inte framifrån.
 6. Häng upp: skruv/spik i väggen med huvudet ~3–4 mm ut. Håll klockan mot väggen ungefär rätt och dra nedåt — **tratt-kroken** fångar skruven, centrerar den själv och låser huvudet bakom läppen. Eller ställ den på bord.
-7. Firmware: se [`firmware/PATCH.md`](firmware/PATCH.md).
+7. Firmware: WLED-usermoden i [`firmware/wled-usermod/`](../firmware/wled-usermod/README.md).
 
 ## Köplista
 

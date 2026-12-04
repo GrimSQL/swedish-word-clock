@@ -113,7 +113,7 @@ allt i den här katalogen kopieras in i WLED-bygget, och en `main()` plus en
 `Arduino.h`-stubbe där hade sabbat kompileringen:
 
 ```bash
-cd johniak-sv/tools/toki-test
+cd tools/toki-test
 cp <WLED-klonen>/wled00/src/dependencies/toki/Toki.h .
 g++ -std=c++17 -O1 -Wall -I. -o test_toki test_toki.cpp && ./test_toki
 ```
@@ -127,13 +127,13 @@ HA:s tid var femte minut och skickar rätt tid om de skiljer mer än en minut.
 
 ## Bygga och flasha
 
-WLED-klonen ligger **utanför** det här repot, i
-`Documents/Visual Studio Code/wled-ordklocka/WLED`.
+WLED-klonen ligger i `local/WLED` i det här repot. Mappen är gitignorerad, så
+den följer aldrig med i en commit. Saknas den, klona om:
 
 ```bash
 git clone --depth 1 --branch v16.0.1 https://github.com/wled/WLED.git
 cd WLED
-cp -r <detta repo>/johniak-sv/firmware/wled-usermod usermods/usermod_v2_word_clock_sv
+cp -r <detta repo>/firmware/wled-usermod usermods/usermod_v2_word_clock_sv
 cp usermods/usermod_v2_word_clock_sv/platformio_override.ini .
 git apply usermods/usermod_v2_word_clock_sv/toki-threadsafe.patch
 pio run -e ordklockan
@@ -256,7 +256,7 @@ matrisen lyser, vilket är den sanna bilden.
 ## Ändra layouten
 
 Ordtabellen i usermoden är rad/kolumn ur `LAYOUT` och `WORDS` i
-[`../../generate.js`](../../generate.js). Ändrar du bokstavsrutnätet: kör om
+[`../../generator/generate.js`](../../generator/generate.js). Ändrar du bokstavsrutnätet: kör om
 `generate.js`, uppdatera `words[]` i usermoden, bygg om, flasha.
 
 Verifiera **innan** du flashar med
