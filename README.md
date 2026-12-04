@@ -4,7 +4,7 @@ An interactive browser-based simulator for a Swedish word clock (QlockTwo-style)
 
 **[Live Demo](https://grimsql.github.io/swedish-word-clock/)**
 
-![Swedish Word Clock](https://img.shields.io/badge/layout-11%C3%9710-ffd78a?style=flat-square&labelColor=1a1512) ![LEDs](https://img.shields.io/badge/LEDs-114-ffd78a?style=flat-square&labelColor=1a1512) ![License](https://img.shields.io/badge/license-MIT-ffd78a?style=flat-square&labelColor=1a1512)
+![Swedish Word Clock](https://img.shields.io/badge/layout-11%C3%9710-ffd78a?style=flat-square&labelColor=1a1512) ![LEDs](https://img.shields.io/badge/LEDs-110-ffd78a?style=flat-square&labelColor=1a1512) ![License](https://img.shields.io/badge/license-MIT-ffd78a?style=flat-square&labelColor=1a1512)
 
 ## How It Works
 

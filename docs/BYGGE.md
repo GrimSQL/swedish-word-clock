@@ -1,4 +1,4 @@
-﻿# Bygget — svensk version av johniaks Word Clock
+# Bygget — svensk version av johniaks Word Clock
 
 Svensk remix av [johniak/word-clock](https://github.com/johniak/word-clock)
 (Makerworld: "Word Clock"). Behåller originalets fysiska gränssnitt exakt —
@@ -140,16 +140,7 @@ hela vägen — där ligger looparna. Se `generator/out/topshell_walls.svg`.
 
 ## Köplista
 
-| Del | Spec |
-|---|---|
-| WS2812B-strip | **74 LEDs/m**, 2 m (110 LEDs + marginal), 5V, max 10 mm bred |
-| ESP32 | DevKit v1 (52 × 28,7 mm — bayen är måttad exakt för den) |
-| Superlim | fäster ESP32:ns metallburk mot limplattan |
-| Transparent PLA | till bokstäverna (AMS filament 2) |
-| Svart PLA | skal + bakplatta |
-| Ström | 5V 3A |
-| M3 självgängande | 4 st 8–10 mm (bakplatta → skalets bossar) |
-| Väggskruv/spik | 1 st, huvud ≤ 9 mm, ~3–4 mm från väggen (tratt-kroken) |
+Full lista med elektronik, filament, montering och verktyg: [`INKOPSLISTA.md`](INKOPSLISTA.md).
 
 ## Äldre byggvarianter
 
