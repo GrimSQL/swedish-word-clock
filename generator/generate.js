@@ -19,10 +19,34 @@
 //
 // The letter layout is validated here on every run: word positions vs the letter
 // matrix, full 24h time coverage, reading order, and LED-range collisions.
-// Run:  npm install && node generate.js [fontPath]
+// Run:  npm install && node generate.js [fontPath] [--leds-per-m N]
+//
+// --leds-per-m N (or env LEDS_PER_M) picks the strip density; the cell pitch
+// is 1000/N mm. Default 74 (the clocks already built) writes to ./out/; any
+// other density writes to ./out-N/ so the two never overwrite each other.
+// The frame around the grid keeps the same width in mm, so the outer size
+// grows with the grid and every edge-anchored feature (side channel, bosses,
+// pass-through, hook, ESP32 bay) keeps its distance to the edge.
 
 const fs = require('fs');
 const path = require('path');
+
+// --- Command line: [fontPath] [--leds-per-m N] ------------------------------
+const positional = [];
+let ledsArg = process.env.LEDS_PER_M;
+{
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--leds-per-m') ledsArg = argv[++i];
+    else if (a.startsWith('--leds-per-m=')) ledsArg = a.slice('--leds-per-m='.length);
+    else positional.push(a);
+  }
+}
+const LEDS_PER_M = ledsArg === undefined ? 74 : Number(ledsArg);
+if (!Number.isFinite(LEDS_PER_M) || LEDS_PER_M <= 0) {
+  console.error(`Invalid --leds-per-m / LEDS_PER_M: "${ledsArg}"`); process.exit(1);
+}
 const opentype = require('opentype.js');
 const earcut = require('earcut');
 
@@ -177,11 +201,20 @@ if (problems.length) {
 // ============================================================
 // GEOMETRY PARAMETERS (matching the original Top Shell)
 // ============================================================
-const OUTER_W = 187.12, OUTER_H = 178.61;
-const PITCH = 1000 / 74;                  // 13.5135 — one 74/m strip LED per cell
+// The 74/m shell is the reference: 187.12 × 178.61 outer. Another strip
+// density changes only the grid; the frame around it stays the same in mm, so
+// the outer size grows by COLS/ROWS × the pitch difference (rounded to 0.01mm
+// like the original, which also keeps 74/m at exactly 187.12 × 178.61).
+const REF_W = 187.12, REF_H = 178.61, REF_PITCH = 1000 / 74;
+const round2 = v => Math.round(v * 100) / 100;
+const PITCH = 1000 / LEDS_PER_M;          // one strip LED per cell (74/m: 13.51, 60/m: 16.67)
+const OUTER_W = round2(REF_W + COLS * (PITCH - REF_PITCH));
+const OUTER_H = round2(REF_H + ROWS * (PITCH - REF_PITCH));
+const DX = OUTER_W - REF_W, DY = OUTER_H - REF_H;   // 0 at 74/m; shifts edge-anchored features
 const GRID_W = COLS * PITCH, GRID_H = ROWS * PITCH;
-const GX = (OUTER_W - GRID_W) / 2;        // 12.48
-const GY = (OUTER_H - GRID_H) / 2;        // 14.98
+const GX = (OUTER_W - GRID_W) / 2;        // 19.24 at every density
+const GY = (OUTER_H - GRID_H) / 2;        // 21.74 at every density
+const BED = 256;                          // Bambu P1S/P2S/X1 bed, checked in the summary
 const SLAB = 2.5;                          // front face thickness (letters filled through this)
 const TOTAL_H = 12;                        // shell depth incl. slab (same as original)
 const WALL = 2.0;                          // cell + shell wall thickness
@@ -209,7 +242,9 @@ const WIRE_SLOT_W = 8.0,  WIRE_SLOT_D = 6.0;
 const FEED_SLOT_W = 10.0, FEED_SLOT_D = 8.0;
 // Pass-through for the LED feed, in the back plate design frame. Sits centred
 // in the side channel, clear of both the column wall and the perimeter wall.
-const PASS_X = 4.12, PASS_Y = 145.12, PASS_W = 12, PASS_H = 10;
+// PASS_Y follows the LED 0 row band (the plate frame is Y-flipped): 145.12 at 74/m.
+const PASS_X = 4.12, PASS_W = 12, PASS_H = 10;
+const PASS_Y = round2(OUTER_H - (GY + PITCH / 2) - PASS_H / 2);
 
 // --- Back plate: perimeter rim + ESP32 box --------------------------------
 // The rim replaces the four corner standoff pads: the clock hangs on it and it
@@ -228,7 +263,7 @@ const BAY_W = ESP_W + ESP_FIT, BAY_L = ESP_L + ESP_FIT;
 const BAY_X = OUTER_W/2 - BAY_W/2, BAY_Y = 22;         // 20mm of clear run for the plug
 const RAIL_W = 2.5, RAIL_H = 7.5;                      // rails clear the board top (6.6mm)
 
-const FONT_PATH = process.argv[2] || path.join(process.env.WINDIR || 'C:\\Windows', 'Fonts', 'arial.ttf');
+const FONT_PATH = positional[0] || path.join(process.env.WINDIR || 'C:\\Windows', 'Fonts', 'arial.ttf');
 
 // ============================================================
 // Font machinery (same proven approach as laser/frontplate-2color)
@@ -579,21 +614,21 @@ const backMarkers = new STL('backplate_sv_markers');
   // only makes the solid base underneath taller.
   // Wall screw: head <= 9mm, driven so the head sits ~3-4mm off the wall.
   {
-    const x0 = kx - 18, x1 = kx + 18, y0 = 150, y1 = 172;
+    const x0 = kx - 18, x1 = kx + 18, y0 = 150 + DY, y1 = 172 + DY;
     const LIP = 1.4, CAV = 3.2;
     const zTop = BACK_T + RIM_H, zLip = zTop - LIP, zCav = zLip - CAV;
     // solid base layer
     addBackPrism(back, rectRing(x0, y0, x1 - x0, y1 - y0), [], BACK_T, zCav);
     // head-cavity layer: block with a funnel notch in its bottom edge
     addBackPrism(back, [
-      [x0, y0], [kx - 13, y0], [kx - 5.5, 160], [kx - 5.5, 166.5],
-      [kx + 5.5, 166.5], [kx + 5.5, 160], [kx + 13, y0], [x1, y0],
+      [x0, y0], [kx - 13, y0], [kx - 5.5, 160 + DY], [kx - 5.5, 166.5 + DY],
+      [kx + 5.5, 166.5 + DY], [kx + 5.5, 160 + DY], [kx + 13, y0], [x1, y0],
       [x1, y1], [x0, y1],
     ], [], zCav, zLip);
     // face layer: narrower funnel + slot — the lip that retains the screw head
     addBackPrism(back, [
-      [x0, y0], [kx - 12, y0], [kx - 2.3, 161], [kx - 2.3, 165.5],
-      [kx + 2.3, 165.5], [kx + 2.3, 161], [kx + 12, y0], [x1, y0],
+      [x0, y0], [kx - 12, y0], [kx - 2.3, 161 + DY], [kx - 2.3, 165.5 + DY],
+      [kx + 2.3, 165.5 + DY], [kx + 2.3, 161 + DY], [kx + 12, y0], [x1, y0],
       [x1, y1], [x0, y1],
     ], [], zLip, zTop);
   }
@@ -613,7 +648,7 @@ hdr = hdr.replace(/,\n$/, '\n') + `};\n`;
 // ============================================================
 // Write everything
 // ============================================================
-const outDir = path.join(__dirname, 'out');
+const outDir = path.join(__dirname, LEDS_PER_M === 74 ? 'out' : `out-${LEDS_PER_M}`);
 const fwDir = path.join(__dirname, '..', 'firmware');
 for (const d of [outDir, fwDir]) if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true });
 
@@ -650,13 +685,14 @@ fs.writeFileSync(path.join(outDir, 'preview_slicer_view.svg'),
     sv += R(x - 1.7, y - 1.7, 3.4, 3.4, '#111');
   for (const [px, py, w, d] of PEGS)
     sv += R(px - 0.3, (OUTER_H - py - d) - 0.3, w + 0.6, d + 0.6, '#c96');
-  sv += T(143.5, 15, '⭣ piggslits (ensam)', 3.5);
-  sv += T(68.6, 165, '⭡ piggslitsar (par)', 3.5);
-  sv += R(PASS_X, PASS_Y, PASS_W, PASS_H, '#111') + T(152, 150, 'LED-kablar (LED 0) →', 3.5);
+  sv += T(143.5 + DX/2, 15, '⭣ piggslits (ensam)', 3.5);
+  sv += T(68.6 + DX/2, 165 + DY, '⭡ piggslitsar (par)', 3.5);
+  sv += R(PASS_X, PASS_Y, PASS_W, PASS_H, '#111') + T(152 + DX, 150 + DY, 'LED-kablar (LED 0) →', 3.5);
   // back-side features
-  sv += Rp(kx - 18, 150, 36, 22, '#555');
+  sv += Rp(kx - 18, 150 + DY, 36, 22, '#555');
   {
     const p = [[kx-12,150],[kx-2.3,161],[kx-2.3,165.5],[kx+2.3,165.5],[kx+2.3,161],[kx+12,150]]
+      .map(([x, y]) => [x, y + DY])
       .map(([x, y]) => `${(OUTER_W - x).toFixed(2)},${(OUTER_H - y).toFixed(2)}`).join(' ');
     sv += `  <polygon points="${p}" fill="#111"/>\n`;
   }
@@ -669,11 +705,11 @@ fs.writeFileSync(path.join(outDir, 'preview_slicer_view.svg'),
   // ESP32 bay: rails + end-stop around the raised glue pad
   sv += Rp(BAY_X - RAIL_W, BAY_Y, BAY_W + 2*RAIL_W, BAY_L + RAIL_W, '#555');
   sv += Rp(BAY_X, BAY_Y, BAY_W, BAY_L, '#3f3f3f');
-  sv += T(kx, 118, 'ESP32 — metallburken NER', 4) + T(kx, 126, `limplatta ${BAY_W}×${BAY_L}mm, ${ESP_PAD_H}mm hög`, 3.5);
-  sv += T(kx, 134, '(USB-C nedåt)', 3.5);
+  sv += T(kx, 118 + DY, 'ESP32 — metallburken NER', 4) + T(kx, 126 + DY, `limplatta ${BAY_W}×${BAY_L}mm, ${ESP_PAD_H}mm hög`, 3.5);
+  sv += T(kx, 134 + DY, '(USB-C nedåt)', 3.5);
   // cable guides down to the USB opening
   sv += Rp(USB0 - RAIL_W, RIM_W, RAIL_W, BAY_Y - RIM_W - 2, '#555') + Rp(USB1, RIM_W, RAIL_W, BAY_Y - RIM_W - 2, '#555');
-  sv += T(kx + 30, 172, `⭣ USB-C, ${USB_GAP}mm öppning`, 4);
+  sv += T(kx + 30, 172 + DY, `⭣ USB-C, ${USB_GAP}mm öppning`, 4);
   sv += '</svg>\n';
   fs.writeFileSync(path.join(outDir, 'backplate_layout.svg'), sv, 'utf-8');
 }
@@ -713,7 +749,7 @@ fs.writeFileSync(path.join(outDir, 'preview_slicer_view.svg'),
   sv += `  <rect x="${(OUTER_W - PASS_X - PASS_W).toFixed(2)}" y="${PASS_Y.toFixed(2)}" width="${PASS_W}" height="${PASS_H}" fill="none" stroke="#e05a3a" stroke-width="0.6" stroke-dasharray="2 1.5"/>\n`;
   // labels
   sv += T(OUTER_W/2, OUTER_H - 7, 'TOPSHELL BAKIFRÅN — hängande läge (jämför med backplate_layout.svg)', 4.5);
-  sv += T(160, 40, '5 kablar + krympslang, ut genom plattan ⟶', 3.8, 'end', '#e05a3a');
+  sv += T(160 + DX, 40, '5 kablar + krympslang, ut genom plattan ⟶', 3.8, 'end', '#e05a3a');
   sv += T(24, GY + 5.5*PITCH + 2, '⟵ 3 kablar per radslut — slits i varje rad, båda sidor', 3.8, 'start', '#e8a13a');
   sv += T(OUTER_W/2, GY + GRID_H + 5, 'grunt urtag i varje kolumnvägg = plats för stripens PCB', 3.8, 'middle', '#8fa8bd');
   sv += RS(6, 10, 5, 3, '#e05a3a') + T(13, 10.5, 'matningsslits ' + FEED_SLOT_W + '×' + FEED_SLOT_D + 'mm', 3.4, 'start');
@@ -724,13 +760,15 @@ fs.writeFileSync(path.join(outDir, 'preview_slicer_view.svg'),
 }
 
 const bb = body.bbox(), lb = letters.bbox(), kb = back.bbox();
-console.log(`Swedish Word Clock — johniak-sv (${COLS}×${ROWS} @ 74 LEDs/m)`);
+console.log(`Swedish Word Clock — johniak-sv (${COLS}×${ROWS} @ ${LEDS_PER_M} LEDs/m, cell ${PITCH.toFixed(2)}mm)`);
 console.log('====================================================\n');
 console.log(`Layout validated: identical to simulator (index.html), ${Object.keys(WORDS).length} words, all 288 times covered, reading order OK, no LED overlaps`);
 console.log(`Font: ${path.basename(FONT_PATH)}  cap ${CAP_MM.toFixed(1)}mm (auto-fit, cell opening ${cellOpen.toFixed(2)}mm)\n`);
 console.log(`topshell body    : ${body.tris.length} tris  ${bb.map(x=>x.toFixed(1)).join(' × ')} mm`);
 console.log(`topshell letters : ${letters.tris.length} tris  ${lb.map(x=>x.toFixed(1)).join(' × ')} mm  (TRANSPARENT filament)`);
 console.log(`backplate        : ${back.tris.length} tris  ${kb.map(x=>x.toFixed(1)).join(' × ')} mm`);
+console.log(`yttermått        : ${OUTER_W} × ${OUTER_H} mm — ${Math.max(bb[0], bb[1], kb[0], kb[1]) <= BED ? 'ryms' : 'RYMS INTE'} på en ${BED}×${BED}-bädd`);
+console.log(`LED-strip        : ${(COLS * PITCH).toFixed(1)}mm per rad, ${(NUM_LEDS * PITCH / 1000).toFixed(2)} m totalt (${NUM_LEDS} LEDs), max 10mm bred`);
 console.log(`strip markers    : ${backMarkers.tris.length} tris  (första 0,2mm av strip-sidan — kontrastfilament)`);
 {
   const flat = COL_CUTS.flat();
@@ -744,4 +782,4 @@ console.log(`strip markers    : ${backMarkers.tris.length} tris  (första 0,2mm 
 }
 console.log(`\nLED table (serpentine, matches original firmware convention):`);
 for (const [name, [lo, hi]] of Object.entries(LED_TABLE)) console.log(`  ${name.padEnd(8)} ${lo}-${hi}`);
-console.log(`\nOutput -> out/  +  ../firmware/words_sv.h`);
+console.log(`\nOutput -> ${path.basename(outDir)}/  +  ../firmware/words_sv.h`);

@@ -138,6 +138,50 @@ hela vägen — där ligger looparna. Se `generator/out/topshell_walls.svg`.
 6. Häng upp: skruv/spik i väggen med huvudet ~3–4 mm ut. Håll klockan mot väggen ungefär rätt och dra nedåt — **tratt-kroken** fångar skruven, centrerar den själv och låser huvudet bakom läppen. Eller ställ den på bord.
 7. Firmware: WLED-usermoden i [`firmware/wled-usermod/`](../firmware/wled-usermod/README.md).
 
+## 60 LEDs/m-varianten
+
+74 LEDs/m-strip säljs nästan bara från Kina. 60 LEDs/m är det vanligaste i
+svenska butiker, så generatorn kan bygga hela klockan för den delningen i
+stället. Rutnätet, ordtabellen och firmwaren är exakt desamma (11 × 10,
+samma serpentin och LED-ordning, `words_sv.h` blir byte-identisk); bara
+cellerna blir större.
+
+```bash
+cd generator
+node generate.js --leds-per-m 60      # eller: LEDS_PER_M=60 node generate.js
+```
+
+Utdata hamnar i `generator/out-60/` med samma filnamn som ovan, så
+standardklockans `out/` skrivs aldrig över. Utan flaggan blir det 74/m och
+byte-identiskt med filerna i `PRINTA/`.
+
+| | 74/m (standard) | 60/m |
+|---|---|---|
+| Cellavstånd | 13,51 mm | 16,67 mm |
+| Yttermått (skal och platta) | 187,1 × 178,6 mm | **221,8 × 210,1 mm** |
+| Bokstavshöjd (Arial, versal) | 8,1 mm | 10,6 mm |
+| Strip per rad | 148,6 mm (11 LEDs) | 183,3 mm (11 LEDs) |
+| Strip totalt | 1,49 m | 1,83 m |
+
+Ramen runt rutnätet är lika bred i millimeter i båda varianterna, så allt som
+mäts från kanten är oförändrat: sidokanalen (16,2 mm), hörnpelarna och
+M3-hålen, genomföringshålet, ESP32-bayen (52 × 28,7 mm-kortet), ramen på
+12,5 mm, USB-öppningen och tratt-kroken (flyttad med överkanten). Slitsar,
+stripurtag och markeringsbanden är desamma, och piggarna sitter kvar på
+gallrets över- och underkant. Hela plattan ryms på en 256 × 256-bädd (P1S,
+P2S, X1) med plats för prime tower.
+
+Att tänka på:
+
+- **Strippen får vara max 10 mm bred**, samma som standardklockan:
+  markeringsbanden är 10 mm och stripurtagen i kolumnväggarna 11 mm.
+  Piggslitsarna har däremot gott om plats (2 mm till stripkanten mot 0,4 mm
+  på 74/m). Många 60/m-strippar är 10 mm, men 12 mm förekommer.
+- Klipp på samma sätt: 10 hela rader à 11 LEDs. En fabriksskarv mitt i en rad
+  fungerar elektriskt, men kolla att den ligger platt.
+- Varianten är genererad och kontrollerad i förhandsvisningarna, men **ännu inte
+  printad**. Printa gärna ett skal och provlägg en stripremsa innan du löder.
+
 ## Köplista
 
 Full lista med elektronik, filament, montering och verktyg: [`INKOPSLISTA.md`](INKOPSLISTA.md).
