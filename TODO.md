@@ -99,7 +99,11 @@ nät, flyttas sen till deras.
 - [x] På IoT-nätet hemma: `Ordklockan Mamma Pappa`, `192.168.30.18`,
       `http://ordklocka-foraldrar.local`. Config och de 17 presetsen kopierade
       från klocka 1, visar svensk tid
-- [ ] Bygget klart: strip lödd, alla 110 LEDs testade, skruvad
+- [x] Strip lödd, alla 110 LEDs testade vita (2026-12-05). Första inkopplingen
+      hade + och GND omkastade vid strippen (se KOPPLING.md), och två
+      högerskarvar släppte under bygget: rad 10→9 och rad 8→7. Säkra
+      skarvarna med smältlim innan plattan skruvas
+- [ ] Skruvad och klar
 - [ ] **Lägg in mamma o pappas WiFi** när allt är helt klart, sist av allt.
       Gör det på plats eller med deras SSID i förväg, och kolla samtidigt:
   - NTP: byt från NAS:en (`192.168.1.30`, finns bara hemma) till
