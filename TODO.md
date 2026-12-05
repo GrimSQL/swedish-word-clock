@@ -103,7 +103,8 @@ nät, flyttas sen till deras.
       hade + och GND omkastade vid strippen (se KOPPLING.md), och två
       högerskarvar släppte under bygget: rad 10→9 och rad 8→7. Säkra
       skarvarna med smältlim innan plattan skruvas
-- [ ] Skruvad och klar
+- [x] Skruvad och klar 2026-12-05, ESP32:n fäst med dubbelhäftande tejp.
+      Alla 110 testade vita efter ihopskruvningen
 - [ ] **Lägg in mamma o pappas WiFi** när allt är helt klart, sist av allt.
       Gör det på plats eller med deras SSID i förväg, och kolla samtidigt:
   - ~~NTP: byt från NAS:en~~ Klart 2026-12-05: `pool.ntp.org`, som funkar
