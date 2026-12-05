@@ -90,6 +90,20 @@ Presets skapas om med [`tools/presets.py`](tools/presets.py).
 - [ ] Automations-togglar + ev. plats på floorplanen
 - [ ] WLED:s webb-UI som iframe-flik för finlir
 
+## 6. Ordklocka nr 2, till mamma o pappa
+Andra exemplaret, samma firmware och layout. Byggs och testas hemma på vårt
+nät, flyttas sen till deras.
+- [ ] Ny ESP32 flashad med samma WLED-bygge (USB första gången, sen OTA)
+- [ ] Testad hemma på IoT-nätet, namn och fast IP i UniFi
+- [ ] Bygget klart: strip lödd, alla 110 LEDs testade, skruvad
+- [ ] **Lägg in mamma o pappas WiFi** när allt är helt klart, sist av allt.
+      Gör det på plats eller med deras SSID i förväg, och kolla samtidigt:
+  - NTP: byt från NAS:en (`192.168.1.30`, finns bara hemma) till
+    `pool.ntp.org` eller deras router, annars visar klockan aldrig rätt tid
+  - Home Assistant och `/json/live`-kortet når den inte där. Inget att
+    göra, men automationerna här hemma rör bara klocka nr 1
+  - Ta bort den fasta IP:n/klientnamnet ur vår UniFi när den flyttat
+
 ## Lösa trådar
 - **330 Ω på datalinjen** är medvetet överhoppad. Klockan har gått felfritt utan
   den; är den första åtgärden om flimmer dyker upp.
