@@ -95,6 +95,15 @@ styrs av en enda dataledare.
 2. Kolla pilarna på strippen — **ingångsänden är den pilarna pekar bort ifrån**
 3. Den änden ska bli LED 0, alltså raden vid genomföringshålet
 
+> ⚠️ **Kolla texten vid strippens lödöar, inte färgen på sladden.** På klocka
+> nr 2 (2026-12-05) hamnade röd på strippens `GND` och vit på `+5V`. Följden:
+> laddaren slog av direkt och inte ens ESP:ns lampa lyste. **Summern hittar inte
+> det här** — omvänd polaritet leder genom LED-chippens skyddsdioder, och
+> summerns låga mätspänning kommer inte över dem. Mät i diodläget i stället:
+> röd prob på `VIN`, svart på `GND` ska ge `OL` eller ett stigande värde, inte
+> ett fast 0,4–0,7. Lagat genom att byta plats på sladdarna vid ESP32:n (lättare
+> än att värma strippens lödöar igen), med vit märkt "+". Raderna tog ingen skada.
+
 ---
 
 ## LED-ordningen
