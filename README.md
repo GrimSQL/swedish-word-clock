@@ -82,6 +82,7 @@ The physical clock is a Swedish remix of [johniak/word-clock](https://github.com
 | Power       | 5V 3A                                                          |
 
 Full build guide: [`docs/BYGGE.md`](docs/BYGGE.md). Wiring: [`docs/KOPPLING.md`](docs/KOPPLING.md).
+Visual wiring guide (cable routing and LED strip orientation, private page from 2026-08-20): [Ordklockans koppling](https://claude.ai/artifact/S3bwqhuRy3rV4YDtLNztne). If it disagrees with `KOPPLING.md`, `KOPPLING.md` wins.
 
 ## Repo Layout
 

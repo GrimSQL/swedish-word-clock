@@ -3,6 +3,9 @@
 Praktisk kopplingsplan från oklippt stripprulle till färdig klocka på väggen.
 Läs [`BYGGE.md`](BYGGE.md) för mått och printning, den här filen för elen.
 
+Visuell version med sladddragning och stripens riktning: [Ordklockans koppling](https://claude.ai/artifact/S3bwqhuRy3rV4YDtLNztne)
+(privat sida, gjord 2026-08-20). Den här filen är nyare, så om de säger olika gäller den här filen.
+
 > **Allt som står "vänster" och "höger" i den här filen är sett FRAMIFRÅN**, med
 > klockan rättvänd. Bakplattans **stripsida vänder framåt** mot bokstäverna, så
 > när du lödar strippen ser du samma bild som någon framför klockan — ingen
