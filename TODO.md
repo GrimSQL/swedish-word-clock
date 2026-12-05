@@ -93,8 +93,12 @@ Presets skapas om med [`tools/presets.py`](tools/presets.py).
 ## 6. Ordklocka nr 2, till mamma o pappa
 Andra exemplaret, samma firmware och layout. Byggs och testas hemma på vårt
 nät, flyttas sen till deras.
-- [ ] Ny ESP32 flashad med samma WLED-bygge (USB första gången, sen OTA)
-- [ ] Testad hemma på IoT-nätet, namn och fast IP i UniFi
+- [x] Ny ESP32 flashad med samma WLED-bygge (USB 2026-12-05, sen OTA).
+      MAC `d4:e9:f4:b1:26:b4`. Kortet gick inte in i flashläge själv: håll
+      BOOT när flashningen startar
+- [x] På IoT-nätet hemma: `Ordklockan Mamma Pappa`, `192.168.30.18`,
+      `http://ordklocka-foraldrar.local`. Config och de 17 presetsen kopierade
+      från klocka 1, visar svensk tid
 - [ ] Bygget klart: strip lödd, alla 110 LEDs testade, skruvad
 - [ ] **Lägg in mamma o pappas WiFi** när allt är helt klart, sist av allt.
       Gör det på plats eller med deras SSID i förväg, och kolla samtidigt:
