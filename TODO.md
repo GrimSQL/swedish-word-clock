@@ -106,8 +106,12 @@ nät, flyttas sen till deras.
 - [ ] Skruvad och klar
 - [ ] **Lägg in mamma o pappas WiFi** när allt är helt klart, sist av allt.
       Gör det på plats eller med deras SSID i förväg, och kolla samtidigt:
-  - NTP: byt från NAS:en (`192.168.1.30`, finns bara hemma) till
-    `pool.ntp.org` eller deras router, annars visar klockan aldrig rätt tid
+  - ~~NTP: byt från NAS:en~~ Klart 2026-12-05: `pool.ntp.org`, som funkar
+    både här och hos dom. Verifierat med omstart, synkade inom 24 s
+  - Deras nät kan läggas in redan nu som **andra** nät (Config → WiFi Setup
+    → `+`), så behålls IoT här hemma. ESP32:n klarar bara **2,4 GHz**: har
+    deras router separata nät för 2,4 och 5 GHz, välj 2,4-nätet
+  - Hittar den inget nät startar den `WLED-AP` (`wled1234`, `4.3.2.1`)
   - Home Assistant och `/json/live`-kortet når den inte där. Inget att
     göra, men automationerna här hemma rör bara klocka nr 1
   - Ta bort den fasta IP:n/klientnamnet ur vår UniFi när den flyttat
