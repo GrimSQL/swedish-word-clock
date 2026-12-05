@@ -153,7 +153,8 @@ node generate.js --leds-per-m 60      # eller: LEDS_PER_M=60 node generate.js
 
 Utdata hamnar i `generator/out-60/` med samma filnamn som ovan, så
 standardklockans `out/` skrivs aldrig över. Utan flaggan blir det 74/m och
-byte-identiskt med filerna i `PRINTA/`.
+byte-identiskt med filerna i `PRINTA/74-LEDs-per-meter/`. Färdiga 60/m-filer
+ligger i [`PRINTA/60-LEDs-per-meter/`](../PRINTA/60-LEDs-per-meter/).
 
 | | 74/m (standard) | 60/m |
 |---|---|---|

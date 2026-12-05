@@ -9,7 +9,7 @@ kodblock. Bilder och 3MF med printprofil fixar du själv.
   Hans GitHub-repo (johniak/word-clock) har ingen licensfil alls, så MakerWorld-sidan
   är det som gäller. STL-filerna här är genererade från noll av `generator/generate.js`,
   men de följer hans mått och monteringsmetod, så remix är det ärliga valet.
-- Ladda upp de fyra filerna i `PRINTA/` plus din 3MF.
+- Ladda upp de fyra filerna i `PRINTA/74-LEDs-per-meter/` plus din 3MF.
 - Brag-videorna: `brag-output/brag-en.mp4` (engelska) och `brag-output/brag.mp4` (svenska).
 
 ## Titel

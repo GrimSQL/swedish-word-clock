@@ -10,7 +10,8 @@
 //   - serpentine LED indexing identical to ClockDisplayHAL::cartesianToWordClockLEDStripIndex
 //
 // Outputs:
-//   everything lands in ./out/ (gitignored); copy the four STLs to ../PRINTA/ to print
+//   everything lands in ./out/ (gitignored); copy the four STLs to
+//   ../PRINTA/74-LEDs-per-meter/ (out-60/ -> ../PRINTA/60-LEDs-per-meter/) to print
 //   out/topshell_sv_body.stl     black: front slab with letter holes + cell walls + bosses
 //   out/topshell_sv_letters.stl  TRANSPARENT: letters filling the slab (AMS, in place)
 //   out/backplate_sv.stl         black: flat back plate, M3 corner holes + keyhole hanger

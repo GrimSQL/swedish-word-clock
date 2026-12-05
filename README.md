@@ -89,7 +89,7 @@ Visual wiring guide (cable routing and LED strip orientation, private page from 
 | Folder | What |
 |---|---|
 | `index.html` | The simulator (GitHub Pages, stays at the root) |
-| [`PRINTA/`](PRINTA/) | **The four STLs to print**, numbered with filament colour |
+| [`PRINTA/`](PRINTA/) | **The four STLs to print**, numbered with filament colour: [`74-LEDs-per-meter/`](PRINTA/74-LEDs-per-meter/) (the built clocks) and [`60-LEDs-per-meter/`](PRINTA/60-LEDs-per-meter/) (for 60/m strip, not printed yet) |
 | [`docs/`](docs/) | Build guide (`BYGGE.md`) and wiring plan (`KOPPLING.md`) |
 | [`generator/`](generator/) | `generate.js` makes the STLs and LED table; output in `generator/out/` (gitignored) |
 | [`firmware/`](firmware/) | WLED usermod (`wled-usermod/`) and the generated LED table `words_sv.h` |
